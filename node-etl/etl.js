@@ -1,3 +1,5 @@
+// Script ETL para automatizar carga de métricas de producción
+
 // Importamos 'fs' para leer archivos desde el sistema
 const fs = require('fs');
 
