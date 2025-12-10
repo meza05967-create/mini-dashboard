@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gráficas Día 4</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Gráfica de Barras - Piezas Producidas</h2>
+<canvas id="graficaBarras" width="400" height="200"></canvas>
+
+<h2>Gráfica de Línea - Scrap por Día</h2>
+<canvas id="graficaLinea" width="400" height="200"></canvas>
+
+<script>
+
+// 1. Llamar a la API
+fetch('/metricas-json')
+    .then(response => response.json())
+    .then(data => {
+
+        // 2. Transformar los datos reales en arrays
+        const fechas = data.map(fila => fila.fecha);
+        const piezas = data.map(fila => fila.piezas_producidas);
+        const scrap = data.map(fila => fila.scrap);
+
+        // 3. GRÁFICA DE BARRAS
+        new Chart(document.getElementById('graficaBarras'), {
+            type: 'bar',
+            data: {
+                labels: fechas,
+                datasets: [{
+                    label: 'Piezas Producidas',
+                    data: piezas,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        // 4. GRÁFICA DE LÍNEA
+        new Chart(document.getElementById('graficaLinea'), {
+            type: 'line',
+            data: {
+                labels: fechas,
+                datasets: [{
+                    label: 'Scrap',
+                    data: scrap,
+                    borderColor: 'red',
+                    borderWidth: 2,
+                    fill: false
+                }]
+            }
+        });
+
+    });
+
+</script>
+
+
+</body>
+</html>
